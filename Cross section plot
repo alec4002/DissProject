@@ -1,41 +1,37 @@
 import numpy as np 
 import matplotlib.pyplot as plt 
 
-e = 1.6e-19             #fundamental electric charge
-m=  139.584139e6        #pion mass
+alpha = 7.2973525693e-3       #fine structure
+m =  139.57039e-3            #pion mass
+hc_sq=  0.3893793721
 
+w = np.load('C:\Diss Project\DissProject-1\w_data.np.npy')
+sigma_data=np.load('C:\Diss Project\DissProject-1\sigma_data.np.npy')
 
-def C(theta):
-    c = np.cos(theta)
-    return c
-
-def Pc_m(s):                            # CoM momenta
-    P= 1/(2) * (s + 4*m**2)**(0.5)
-    return P
-
-def D(s, t):
-    d = 2*Pc_m(s) * t * s**(0.5) - s/4 - 2*Pc_m(s)**2 *t**2
-    return d - m 
+def B(s):
+    b= ((1+(4*m**2)/(s)))**(0.5)
+    
+    return b 
 
 def sigma(s):                           #Cross secion for |cos| < 0.6
-    cross = e**4 * ((-15.925248 * Pc_m(s*10**(9))**4 * (s*10**(9))**(0.5))/(2**2)+(4.608 * Pc_m(s*10**(9))**(2))/(2) + 16/(2)) * (2**(0.5))/(16 * np.pi * (s*10**(9))**(1.5))
-    return cross
+    a= ((s)**1.5)*(B(s)**5)*64
+    b= 32*(B(s)**4)*(s**(0.5))
+    c= -(B(s)**4)*s
+    d = -4/(s) 
+    cross = (4*np.pi*alpha)**2 * (-(0.0315282)*a - (0.0738226)*b - (0.1826294)*c - (22.1807*d)) * (2**(0.5))/(16 * np.pi * (s)**(1.5)) 
+    return cross 
 
-s_values= np.arange(0.8,1.5, 0.001)    
+s_values= np.arange(0.8,1.5, 0.001) 
 
 
-
-#this is very clearly wrong. Must include the dependence in the denominator. Will see if my differential cross section is any
-#good 
-
-def dsigma(s, T):
-    diff = e**4 * ((128 * Pc_m(s)**5 * T**5 - 32*Pc_m(s)**4 *T**4 * s**(0.5) )/(D(s, T)**2) + (8 * Pc_m(s)**2 * T**2 +16 )/(D(s, T)))* (2**(0.5))/(16 * np.pi * (s)**(1.5))
-    return diff 
-
-theta_values = np.arange(0, 1, 0.001)
 
 plt.figure()
-plt.plot(theta_values, dsigma(1.275, theta_values))
+plt.plot(s_values, sigma(s_values)*0.3893793721*1e4, label='Scalar QED')
+plt.scatter(w, sigma_data, label='Han et al')
+plt.xlabel('s ($GeV^{2}$)')
+plt.ylabel('$\sigma (nb)$')
+plt.title(r'Cross section of $\gamma\gamma \rightarrow \pi^{+} \pi^{-} $' )
+plt.legend()
 plt.show() 
 
-#Sttaight line??????? 
+ 

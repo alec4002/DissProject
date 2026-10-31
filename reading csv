@@ -1,0 +1,11 @@
+import csv
+import pandas as pd
+import numpy as np
+
+data= pd.read_csv('HEPData-ins749358-v1-Table_1.csv', on_bad_lines='warn')
+
+w = np.array((data['W [GEV]']))
+sigma = np.array((data['SIG [NB]']))
+
+np.save('C:\Diss Project\DissProject-1\w_data.np',w )
+np.save('C:\Diss Project\DissProject-1\sigma_data.np',sigma)
