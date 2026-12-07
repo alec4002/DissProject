@@ -5,8 +5,8 @@ alpha = 7.2973525693e-3       #fine structure
 m =  139.57039e-3            #pion mass
 hc_sq=  0.3893793721
 
-w = np.load('C:\Diss Project\DissProject-1\w_data.np.npy')
-sigma_data=np.load('C:\Diss Project\DissProject-1\sigma_data.np.npy')
+w = np.load('Pion cross section\w_data.np.npy')
+sigma_data=np.load('Pion cross section\sigma_data.np.npy')
 
 def B(s):
     b= ((1+(4*m**2)/(s)))**(0.5)

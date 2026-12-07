@@ -1,0 +1,40 @@
+import numpy as np 
+import sympy
+import matplotlib.pyplot as plt 
+
+"""
+I did try to use the sympy package, but the string was being pased funny from mathematica, so I'll just type it by hand, Its not too long 
+""" 
+
+"""
+Definitions - Experimental data is taken from PDG 
+"""
+
+Gamma = 186.6*10**-3 
+m =  1275.4*10**-3  
+m_pi = 139.57039 *10**-3
+g = 1
+hc_sq=  0.3893793721
+
+"""
+Expression - Calculated using Feyncalc 
+"""
+def Beta(s):
+    b =  s**(0.5)
+    return b 
+
+def Width(s,a): 
+    w = (a*g**2*s**0.5*Beta(s)*(s**4*(15 - 10*a**2*Beta(s)**2 + 3*a**4*Beta(s)**4) + 10*s**2*(-3 + a**2*Beta(s)**2)*m*(s - 4*m_pi**2) - 15*s*m**3*(s - 4*m_pi**2) - 5*m**2*(s**2*(-3 - 3*s + a**2*s*Beta(s)**2) + 6*s**2*(3 + a**2*Beta(s)**2)*m_pi - 6*s*(-4 - 3*s + a**2*s*Beta(s)**2)*m_pi**2 - 48*m_pi**4) + 15*m**4*(s**2 + 12*m_pi**2 - 12*m_pi**4)))/(1440.*np.pi*m**5)
+    return w 
+
+s_values= np.arange(0,4 , 0.00001)
+print(s_values)
+
+plt.figure()
+plt.plot(s_values, Width(s_values, 0.6))
+plt.xlabel('s ($GeV^{2}$)')
+plt.ylabel('$\Gamma $')
+plt.title(r'$f_{2} (1270)$ resonance')
+
+plt.legend()
+plt.show() 

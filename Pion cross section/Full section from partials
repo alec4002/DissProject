@@ -1,0 +1,54 @@
+import numpy as np 
+import sympy
+import matplotlib.pyplot as plt 
+
+"""
+I did try to use the sympy package, but the string was being pased funny from mathematica, so I'll just type it by hand, Its not too long 
+""" 
+
+"""
+Definitions - Experimental data is taken from PDG 
+"""
+
+Gamma = 186.6*10**-3 
+m =  1275.4*10**-3  
+m_pi = 139.57039 *10**-3
+g = 1
+hc_sq=  0.3893793721
+
+"""
+Expression - Calculated using Feyncalc 
+"""
+def Beta_i(s):
+    b =  s**(0.5)
+    return b 
+
+def Width_i(s,a): 
+    w = (a*g**2*s**0.5*Beta_i(s)*(s**4*(15 - 10*a**2*Beta_i(s)**2 + 3*a**4*Beta_i(s)**4) + 10*s**2*(-3 + a**2*Beta_i(s)**2)*m*(s - 4*m_pi**2) - 15*s*m**3*(s - 4*m_pi**2) - 5*m**2*(s**2*(-3 - 3*s + a**2*s*Beta_i(s)**2) + 6*s**2*(3 + a**2*Beta_i(s)**2)*m_pi - 6*s*(-4 - 3*s + a**2*s*Beta_i(s)**2)*m_pi**2 - 48*m_pi**4) + 15*m**4*(s**2 + 12*m_pi**2 - 12*m_pi**4)))/(1440.*np.pi*m**5)
+    return w 
+
+def Beta_f(s):
+    b =  (1-(4*m_pi**2)/(s))**(0.5)
+    return b 
+
+def Width_f(s,a): 
+    w = (a*g**2*s**0.5*Beta_f(s)*(s**4*(15 - 10*a**2*Beta_f(s)**2 + 3*a**4*Beta_f(s)**4) + 10*s**2*(-3 + a**2*Beta_f(s)**2)*m*(s - 4*m_pi**2) - 15*s*m**3*(s - 4*m_pi**2) - 5*m**2*(s**2*(-3 - 3*s + a**2*s*Beta_f(s)**2) + 6*s**2*(3 + a**2*Beta_f(s)**2)*m_pi - 6*s*(-4 - 3*s + a**2*s*Beta_f(s)**2)*m_pi**2 - 48*m_pi**4) + 15*m**4*(s**2 + 12*m_pi**2 - 12*m_pi**4)))/(1440.*np.pi*m**5)
+    return w 
+
+def cross (s,a):
+    c = (Width_i(s,a)*Width_f(s,a))/((s-m**2)**2 + m**2 * (Gamma)**2)
+
+    return c 
+
+s_values= np.arange(0,4 , 0.00001)
+
+
+plt.figure()
+plt.plot(s_values, cross(s_values, 0.6)*0.3893793721*10**6)
+plt.xlabel('s ($GeV^{2}$)')
+plt.ylabel('$\sigma (nb) $')
+plt.title(r'Cross section from partial widths')
+
+plt.legend()
+plt.savefig('C:\Diss Project\DissProject-1\Pion cross section\Full section, partial widths.png', bbox_inches = 'tight')
+plt.show() 

@@ -1,0 +1,54 @@
+import numpy as np 
+import sympy
+import matplotlib.pyplot as plt 
+
+"""
+I did try to use the sympy package, but the string was being pased funny from mathematica, so I'll just type it by hand, Its not too long 
+""" 
+
+"""
+Definitions - Experimental data is taken from PDG 
+"""
+
+Gamma = 186.6*1e-3 
+m =  1275.4*1e-3
+m_pi = 139.57039*1e-3
+hc_sq=  0.3893793721
+g_gamma = 2.806124846*1e-2
+g_pion = 0.00000001198*1e9
+
+def Beta(s):
+    b = 1/2*(1 - (4*m_pi**2)/s)**(1/2)
+    return b 
+
+"""
+Defining the cross section. Direct refers to the Feynman diagram based treatment for the wholoe process. Partial refers to the method utilising partial widths 
+"""
+
+def cross_direct(s,a):
+    c = (s**2 *g_pion**2 *g_gamma**2 *(2*a*(s - 4*m_pi**2)**2 - (4*a**3*s*(s - 4*m_pi**2)*(1 - (4*m_pi**2)/s))/3. + (2*a**5*s**2*(1 - (4*m_pi**2)/s)**2)/5.))/(1280.*s*Beta(s)*(s**2 +m**4 +m**2 * Gamma**2 - 2*s*m**2))
+    return c
+
+def cross_partial(s,a):
+    c = (80*np.pi)/(m**2) * 1/(4*(s**(0.5)-m)**2 + Gamma**2) * (a**2 * g_gamma**2 * g_pion**2 *m *((m**2 - 4*m_pi**2)**(5/2))/(57600 *(np.pi)**2)) #*m *((m**2 - 4*m_pi**2)**(5/2))/(19200 *(np.pi)**2)
+    return c
+
+#*(s-4*m_pi**2)**2/(2400*np.pi**2)
+
+"""
+Plot of the cross sections, units = nb
+"""
+
+s_values= np.arange(0,4 , 0.00001)
+
+
+plt.figure()
+#plt.plot(s_values, cross_direct(s_values,0.6)*hc_sq*1e6, label = 'Direct calculation ')
+plt.plot(s_values, cross_partial(s_values,0.6)*hc_sq*1e6, label = 'Partial width calculations')
+plt.xlabel('s ($GeV^{2}$)')
+plt.ylabel('$\sigma (nb) $')
+plt.title(r'Cross section of the f2(1280) resonance')
+#plt.yscale('log')
+plt.legend()
+#plt.savefig('C:\Diss Project\DissProject-1\Pion cross section\Full section, partial widths.png', bbox_inches = 'tight')
+plt.show() 

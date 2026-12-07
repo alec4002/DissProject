@@ -1,0 +1,45 @@
+import numpy as np 
+import sympy
+import matplotlib.pyplot as plt 
+
+"""
+I did try to use the sympy package, but the string was being pased funny from mathematica, so I'll just type it by hand, Its not too long 
+""" 
+
+"""
+Definitions - Experimental data is taken from PDG 
+"""
+
+Gamma = 186.6*10**-3 
+m =  1275.4*10**-3  
+m_pi = 139.57039 *10**-3
+g = 1
+hc_sq=  0.3893793721
+g_gamma = 0.00058*1e3
+g_pion = 0.02541470948*1e3
+
+"""
+Defining the cross section, derived from partial widths, see notebook.
+"""
+
+def cross(s):
+    c = (20*np.pi)/(m**2) * 1/(4*(s-m**2)**2 + Gamma**2) * (0.6**2 * g_gamma**2 * g_pion**2 *m *((m**2 - 4*m_pi**2)**(5/2))/(19200 *(np.pi)**2))#*m *((m**2 - 4*m_pi**2)**(5/2))/(19200 *(np.pi)**2)
+    return c
+
+#*(s-4*m_pi**2)**2/(2400*np.pi**2)
+"""
+Plot of the cross section, units = nb
+"""
+
+s_values= np.arange(0,4 , 0.00001)
+
+
+plt.figure()
+plt.plot(s_values, cross(s_values)*0.3893793721*10**6)
+plt.xlabel('s ($GeV^{2}$)')
+plt.ylabel('$\sigma (nb) $')
+plt.title(r'Cross section from partial widths')
+#plt.yscale('log')
+plt.legend()
+#plt.savefig('C:\Diss Project\DissProject-1\Pion cross section\Full section, partial widths.png', bbox_inches = 'tight')
+plt.show() 

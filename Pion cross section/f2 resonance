@@ -1,0 +1,48 @@
+import numpy as np 
+import sympy
+import matplotlib.pyplot as plt 
+
+"""
+I did try to use the sympy package, but the string was being pased funny from mathematica, so I'll just type it by hand, Its not too long 
+""" 
+
+"""
+Definitions - Experimental data is taken from PDG 
+"""
+
+Gamma = 186.6*10**-3 
+m =  1275.4*10**-3  
+m_pi = 139.57039 *10**-3
+g = 1
+hc_sq=  0.3893793721
+
+"""
+Expression - Calculated using Feyncalc 
+"""
+def Beta(s):
+    b =  (1 - (4*(m_pi)**2/s))**0.5
+    return b 
+ 
+def CrossSec(s,a):
+   
+    Sig = -(a *g**2* s*(40*s**6 - 40*s**4*m**2*(s + 4*m_pi**2) + 40*s*m**6*(s**2 + (s - a**2*s*Beta(s)**2)*m_pi**2 - 12*m_pi**4) + 20*s**2*m**4*(s**2*(-3 + a**2*Beta(s)**2) + 16*s*m_pi**2 + 8*m_pi**4) + m**8 *(s**2*(-25 + 10*a**2*Beta(s)**2 - 9*a**4*Beta(s)**4) - 120*s*(-3 + a**2*Beta(s)**2)*m_pi + 40*(-18 - 5*s + a**2*s*Beta(s)**2)*m_pi**2 + 320*m_pi**4)))/(11520.* np.pi *m**8*(m**4 + s**2 - 2*(m**2)*s + m**2 * Gamma**2))
+    n = -(a*g**2*s*(40*s**6 - 40*s**4*m**2*(s + 4*m_pi**2) + 40*s*m**6*(s**2 + (s - a**2*s*Beta(s)**2)*m_pi**2 - 12*m_pi**4) + 20*s**2*m**4*(s**2*(-3 + a**2*Beta(s)**2) + 16*s*m_pi**2 + 8*m_pi**4) + m**8 *(s**2*(-25 + 10*a**2*Beta(s)**2 - 9*a**4*Beta(s)**4) - 120*s*(-3 + a**2*Beta(s)**2)*m_pi + 40*(-18 - 5*s + a**2*s*Beta(s)**2)*m_pi**2 + 320*m_pi**4)))
+    d = 1/(1152.* np.pi *m**8*(m**4 + s**2 - 2*(m**2)*s + m**2 * Gamma**2))
+    
+    Sig2 =-0.00005425347222222222*(g**2*s*(120*a*s**6 + 8*a*s**4*m**2*(-17*s - 60*m_pi**2) + 4*a*s*m**6*(s**2*(33 - 7*a**2*Beta(s)**2) - 72*s*m_pi - 4*s*(-17 + 10*a**2*Beta(s)**2)*m_pi**2 - 400*m_pi**4) + 8*a*s**2*m**4*(s**2*(-21 + 10*a**2*Beta(s)**2) + 2*m_pi*(9*s + 58*s*m_pi + 30*m_pi**3)) + (2*a*m**8*(s**2*(-25 - 27*a**4*Beta(s)**4) + 40*m_pi*(-15*s*(-3 + a**2*Beta(s)**2) + 2*(-36 + s*(-25 + 6*a**2*Beta(s)**2))*m_pi + 80*m_pi**3)))/5.))/(np.pi*m**8*(m**4 + s**2 - 2*(m**2)*s + m**2 * Gamma**2))
+
+    return  (Sig2*hc_sq*10**6)
+
+s_values= np.arange(0,4 , 0.00001)
+print(s_values)
+
+plt.figure()
+plt.plot(s_values, CrossSec(s_values, 0.6))
+plt.xlabel('s ($GeV^{2}$)')
+plt.ylabel('$\sigma (nb)$')
+plt.title(r'$f_{2} (1270)$ resonance')
+
+plt.legend()
+plt.show() 
+ 
+
